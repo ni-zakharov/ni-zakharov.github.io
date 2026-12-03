@@ -110,6 +110,40 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:700px){.tm-legend{display:none}.tm-zoom{top:6px;right:6px}.tm-zoom button{min-height:30px;padding:0 8px;font-size:11.5px}.tm-yearsub{display:none}.tm-yearbox{left:10px;bottom:8px}.tm-years{grid-template-columns:repeat(6,minmax(0,1fr));overflow-x:visible}.tm-years button{min-height:80px}}
 @media (prefers-reduced-motion:reduce){.tm-pa,.tm-pb,.tm-aa,.tm-ab{animation:none}.tm-arc{stroke-dasharray:none}}
 </style>
+<style>
+.th-toggle{display:inline-flex;border:1px solid #C8CED4;border-radius:2px;overflow:hidden}
+.th-toggle button{min-height:40px;padding:0 16px;border:0;background:#FFFFFF;color:#1A2128;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.th-toggle button+button{border-left:1px solid #C8CED4}
+.th-toggle button[aria-pressed="true"]{background:#2F3B44;color:#FFFFFF}
+.th-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #C8CED4;background:#FFFFFF;color:#1A2128;font:inherit;font-size:14.5px;font-weight:500;cursor:pointer}
+.th-chip span{font-size:12.5px;font-variant-numeric:tabular-nums;opacity:.75}
+.th-chip[aria-pressed="true"]{background:#2C5F8A;border-color:#2C5F8A;color:#FFFFFF}
+.th-dot{display:inline-block;box-sizing:border-box;width:10px;height:10px;border-radius:50%;border:2px solid #2C5F8A;background:#FFFFFF;flex:0 0 auto}
+.th-dot.th-pub{background:#2C5F8A}
+.th-tags{margin:2px 0 0;display:flex;flex-wrap:wrap;gap:2px 12px}
+.th-tag{border:0;background:transparent;padding:0;min-height:24px;color:#5B6570;font:inherit;font-size:12.5px;text-decoration:underline;text-decoration-color:#C8CED4;text-underline-offset:3px;cursor:pointer}
+.th-tag:hover{color:#1A2128}
+.th-stage{position:relative;background:#F2F4F6;border:1px solid #E3E6E9;border-radius:2px;overflow:hidden}
+.th-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .5s ease}
+.th-links line{transition:opacity .3s ease}
+.th-theme{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid #2F3B44;background:#2F3B44;color:#FFFFFF;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .5s ease,background .2s ease}
+.th-theme.on{background:#2C5F8A;border-color:#2C5F8A}
+.th-item{position:absolute;box-sizing:border-box;transition:left .85s cubic-bezier(.6,0,.2,1),top .85s cubic-bezier(.6,0,.2,1),width .85s cubic-bezier(.6,0,.2,1),opacity .4s ease}
+.th-row,.th-node{position:absolute;left:0;right:0;top:0;transition:opacity .35s ease}
+.th-row{bottom:0;display:flex;align-items:center;gap:12px;padding:0 12px;overflow:hidden;border-bottom:1px solid #E3E6E9;font-family:'Source Serif 4',Georgia,serif;font-size:15.5px;font-weight:600;color:#1A2128;white-space:nowrap}
+.th-row span:last-child{overflow:hidden;text-overflow:ellipsis}
+.th-node button{border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;font:inherit;cursor:pointer}
+.th-node .th-dot{width:13px;height:13px;transition:box-shadow .2s ease,transform .2s ease}
+.th-item.lit .th-dot{transform:scale(1.25);box-shadow:0 0 0 3px rgba(44,95,138,.22)}
+.th-code{font-size:12px;line-height:1.25;font-weight:600;color:#1A2128;text-align:center}
+.th-short{font-size:11.5px;line-height:1.25;color:#5B6570;text-align:center}
+.th-panel-item{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid #E3E6E9}
+.th-panel-item button{border:0;background:transparent;padding:0;text-align:left;font-family:'Source Serif 4',Georgia,serif;font-size:17px;font-weight:600;color:#1A2128;cursor:pointer;text-decoration:underline;text-decoration-color:#C8CED4;text-underline-offset:3px}
+.th-panel-item small{display:block;font-size:13.5px;color:#5B6570}
+.th-chip:focus-visible,.th-tag:focus-visible,.th-theme:focus-visible,.th-toggle button:focus-visible,.th-node button:focus-visible,.th-panel-item button:focus-visible{outline:2px solid #2C5F8A;outline-offset:2px}
+@media (max-width:759px){.th-theme{font-size:12.5px;padding:0 10px;min-height:32px}.th-short{display:none}.th-row{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.th-item,.th-links,.th-theme,.th-row,.th-node{transition:none}}
+</style>
 </head>
 <body>
 <div style="min-height: 100vh; display: flex; flex-direction: column; background: #FDFDFC; color: #2B333B; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.6;">
@@ -163,6 +197,36 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <li>Journal of Economic Behavior &amp; Organization</li>
 <li>Public Choice</li>
 </ul>
+</div>
+</section>
+
+<section id="topics" style="max-width: 1160px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 80px clamp(16px, 4vw, 40px) 0; display: flex; flex-wrap: wrap; gap: 20px 48px;">
+<div style="flex: 1 1 220px; min-width: 0;">
+<h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; color: #1A2128;">Research by topic</h2>
+<p style="margin: 10px 0 0; font-size: 14px; color: #5B6570;">Filter published papers and work in progress, or view them as a map.</p>
+</div>
+<div style="flex: 999 1 600px; min-width: 0; border-top: 2px solid #1A2128; padding-top: 20px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px;">
+<div id="th-chips" role="group" aria-label="Filter by topic" style="flex: 1 1 420px; display: flex; flex-wrap: wrap; gap: 8px;"></div>
+<div role="group" aria-label="View" class="th-toggle">
+<button type="button" id="th-list" aria-pressed="true">List</button><button type="button" id="th-map" aria-pressed="false">Map</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; font-size: 14px; color: #5B6570;">
+<p id="th-summary" aria-live="polite" style="margin: 0;"></p>
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 16px;">
+<span style="display: inline-flex; align-items: center; gap: 6px;"><span aria-hidden="true" class="th-dot th-pub"></span>Published</span>
+<span style="display: inline-flex; align-items: center; gap: 6px;"><span aria-hidden="true" class="th-dot"></span>In progress</span>
+</p>
+</div>
+</div>
+<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+<div id="th-stage" class="th-stage" hidden><svg class="th-links" aria-hidden="true"></svg></div>
+<div id="th-panel" hidden style="min-height: 110px;">
+<p id="th-panel-title" style="margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #2C5F8A;"></p>
+<p id="th-panel-help" style="margin: 6px 0 0; font-size: 15px; color: #5B6570;">Each dot is a paper, linked to its topics. Papers between two topics belong to both. Select a topic or a paper for details.</p>
+<ul id="th-panel-list" style="list-style: none; margin: 0; padding: 0;"></ul>
+</div>
 </div>
 </section>
 
@@ -902,6 +966,298 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   }
   var rt = null;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { render(true); }, 120); });
+  render();
+})();
+</script>
+<script>
+(function () {
+  if (!document.getElementById('th-stage')) return;
+const TAGS = [
+  ['media', 'Media & propaganda'],
+  ['polar', 'Polarization'],
+  ['corr', 'Corruption & resources'],
+  ['covid', 'COVID-19'],
+  ['war', 'War & repression'],
+  ['viol', 'Violence & crime'],
+  ['opin', 'Public opinion under autocracy']
+];
+const TAG_SHORT = { media: 'Media & propaganda', polar: 'Polarization', corr: 'Corruption', covid: 'COVID-19', war: 'War', viol: 'Violence & crime', opin: 'Public opinion' };
+// status: p = published, r = under revision, w = work in progress, o = other publication
+const PAPERS = [
+  ['JLEO 2026', "Can't Buy Me Love?", "Can't Buy Me Love? Cash Transfers and Support for an Autocrat", 'Journal of Law, Economics, and Organization', ', forthcoming', 'p', ['opin']],
+  ['BJPS 2026', 'Electoral propaganda', 'Can Authoritarian Electoral Propaganda Compete with the Opposition? Experimental Evidence from Russia', 'British Journal of Political Science', ' (2026)', 'p', ['media', 'opin']],
+  ['EER 2026', 'Fear & soft propaganda', 'Fear, Soft Propaganda, and the Demand for Government Intervention: Quasi-Experimental Evidence from Russia', 'European Economic Review', ' (2026)', 'p', ['media', 'covid']],
+  ['EJ 2026', 'Polarise and Rule', 'Polarise and Rule: Independent Media in Autocracy and the Role of Social Media', 'The Economic Journal', ', forthcoming', 'p', ['media', 'polar']],
+  ['JPR 2026', 'Terror & polarization', 'Do Terrorist Attacks Polarize Politicians? Evidence from the European Parliamentary Speeches on Migration', 'Journal of Peace Research', ' (2026)', 'p', ['polar', 'viol']],
+  ['EL 2026', 'Under the Wing', 'Under the Wing: The Effect of Parental Proximity on Intimate Partner Violence and Underreporting', 'Economics Letters', ' (2026)', 'p', ['viol']],
+  ['EoG 2026', 'Elections & misreporting', 'Elections and (Mis)reporting of COVID-19 Mortality: A Quasi-Natural Experiment', 'Economics of Governance', ' (2026)', 'p', ['covid']],
+  ['PC 2026', 'Too Hot to Play It Cool?', 'Too Hot to Play It Cool? Temperature and Negative Media Bias', 'Public Choice', ' (2026)', 'p', ['media', 'polar']],
+  ['BJPS 2023', 'Encouraged to Cheat?', 'Encouraged to Cheat? Federal Incentives and Career Concerns at the Sub-National Level as Determinants of Under-Reporting of COVID-19 Mortality in Russia', 'British Journal of Political Science', ' (2023)', 'p', ['covid']],
+  ['JEBO 2022', 'Oil windfalls', 'Who Profits from Windfalls in Oil Tax Revenue? Inequality, Protests, and the Role of Corruption', 'Journal of Economic Behavior & Organization', ' (2022)', 'p', ['corr']],
+  ['EL 2020', 'Resource curse', 'Asymmetric Oil Price Shocks, Tax Revenues, and the Resource Curse', 'Economics Letters', ' (2020)', 'p', ['corr']],
+  ['EJPE 2019', 'Corruption & investment', 'Does Corruption Hinder Investment? Evidence from Russian Regions', 'European Journal of Political Economy', ' (2019)', 'p', ['corr']],
+  ['JLE 2016', 'Corruption in Russia', 'Corruption in Russia', 'Journal of Law and Economics', ' (2016)', 'p', ['corr']],
+  ['R&R REStat', 'Media repression cycles', 'Political Cycles of Media Repression', 'Review of Economics and Statistics', ', reject & resubmit', 'r', ['media']],
+  ['Working paper', 'Transit migration', 'Transit Migration and Crime: Evidence from Colombia', 'Working paper', ', under review', 'w', ['viol']],
+  ['Working paper', 'Roots of Courage', 'Roots of Courage: The Memory of Repression and Dissent under Autocracy', 'Working paper', '', 'w', ['war', 'opin']],
+  ['Working paper', 'From Despair to War', 'From Despair to War: The Soviet Collapse and Volunteering for a Proxy War', 'Working paper', '', 'w', ['war']],
+  ['Working paper', 'COVID cash transfers', 'The Effect of COVID-19 Cash Transfers on Health and Well-being of Adolescents: Quasi-Experimental Evidence from Russia', 'Working paper', '', 'w', ['covid']],
+  ['Working paper', 'Preference falsification', 'State-Induced Preference Falsification: Evidence from a Natural Experiment in Russia', 'Working paper', '', 'w', ['opin']],
+  ['Working paper', 'Gun laws & suicide', "Ain't No Silver Bullet? Gun Laws and Suicide in the US", 'Working paper', '', 'w', ['viol']],
+  ['Working paper', 'Marital choice', 'Between Modernity and Tradition: A List Experiment on Marital Choice and Coercion in Uzbekistan', 'Working paper', '', 'w', ['viol']],
+  ['In progress', 'Individual sanctions', 'We Do Not Abandon Our Own: Individual Sanctions and the Careers of Russian Officials', 'Work in progress', '', 'w', ['war']],
+  ['In progress', 'Fear mechanism', 'Activating Preference Falsification: An Experimental Test of the Fear Mechanism', 'Work in progress', '', 'w', ['opin']],
+  ['Chapter 2018', 'Handbook chapter', 'Corruption in Russia (Handbook on Geographies of Corruption)', 'Book chapter, Edward Elgar', ' (2018)', 'o', ['corr']],
+  ['RAD 2024', 'Data manipulation', 'The Art of Data Manipulation in Russia: Lessons from the COVID-19 Pandemic', 'Russian Analytical Digest', ' (2024)', 'o', ['covid']]
+];
+const LAYOUTS = {
+  wide: { W: 1000, H: 700, bw: 150, bh: 62, R: 118,
+    nodes: { media: [370, 205], polar: [640, 75], viol: [850, 300], war: [690, 590], opin: [420, 470], covid: [130, 330], corr: [150, 600] } },
+  narrow: { W: 350, H: 1120, bw: 84, bh: 50, R: 78,
+    nodes: { polar: [245, 50], media: [95, 185], viol: [255, 300], covid: [80, 470], opin: [245, 610], war: [95, 800], corr: [200, 1000] } }
+};
+function solve(L) {
+  const cx = L.W / 2, cy = L.H / 2;
+  const single = {};
+  PAPERS.forEach((p, i) => { if (p[6].length === 1) (single[p[6][0]] = single[p[6][0]] || []).push(i); });
+  const target = PAPERS.map((p, i) => {
+    const tg = p[6];
+    if (tg.length > 1) {
+      const a = L.nodes[tg[0]], b = L.nodes[tg[1]];
+      return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    }
+    const n = L.nodes[tg[0]], grp = single[tg[0]], k = grp.indexOf(i);
+    const base = Math.atan2(n[1] - cy, n[0] - cx);
+    const step = Math.min(1.05, 4.4 / grp.length);
+    const ang = base + (k - (grp.length - 1) / 2) * step;
+    return [n[0] + L.R * Math.cos(ang) * 1.15, n[1] + L.R * Math.sin(ang) * 0.8];
+  });
+  const pos = target.map((t, i) => [t[0] + (i % 3 - 1) * 4, t[1] + (i % 2) * 6]);
+  const nodeList = Object.values(L.nodes);
+  for (let it = 0; it < 400; it++) {
+    for (let i = 0; i < pos.length; i++) {
+      pos[i][0] += (target[i][0] - pos[i][0]) * 0.04;
+      pos[i][1] += (target[i][1] - pos[i][1]) * 0.04;
+    }
+    for (let i = 0; i < pos.length; i++) {
+      for (let j = i + 1; j < pos.length; j++) {
+        const dx = pos[j][0] - pos[i][0], dy = pos[j][1] - pos[i][1];
+        const ox = L.bw - Math.abs(dx), oy = L.bh - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          if (ox / L.bw < oy / L.bh) { const s = (dx >= 0 ? 1 : -1) * ox / 2; pos[i][0] -= s; pos[j][0] += s; }
+          else { const s = (dy >= 0 ? 1 : -1) * oy / 2; pos[i][1] -= s; pos[j][1] += s; }
+        }
+      }
+      for (const n of nodeList) {
+        const dx = pos[i][0] - n[0], dy = pos[i][1] - (n[1] - L.bh / 2 + 8);
+        const ox = (L.bw / 2 + 80) - Math.abs(dx), oy = (L.bh / 2 + 26) - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          if (ox < oy) pos[i][0] += (dx >= 0 ? 1 : -1) * ox; else pos[i][1] += (dy >= 0 ? 1 : -1) * oy;
+        }
+      }
+      pos[i][0] = Math.max(L.bw / 2 + 4, Math.min(L.W - L.bw / 2 - 4, pos[i][0]));
+      pos[i][1] = Math.max(10, Math.min(L.H - L.bh - 4, pos[i][1]));
+    }
+  }
+  return pos;
+}
+const POS = { wide: solve(LAYOUTS.wide), narrow: solve(LAYOUTS.narrow) };
+const isPub = (p) => p[5] === 'p' || p[5] === 'o';
+
+
+  var SECTIONS = ['publications', 'forthcoming', 'working-papers', 'other'];
+  var norm = function (s) { return s.replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim(); };
+  var tagName = {}; TAGS.forEach(function (t) { tagName[t[0]] = t[1]; });
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('th-stage'), svg = stage.querySelector('svg'), panel = $('th-panel');
+  var mq = window.matchMedia('(max-width: 759px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var state = { tag: null, view: 'list', phase: 'rows', sel: null, hover: null };
+  var timer = null;
+
+  // match each paper to its entry on the page
+  var entries = [];
+  SECTIONS.forEach(function (id) {
+    var sec = $(id); if (!sec) return;
+    sec.querySelectorAll('li').forEach(function (li) {
+      var h = li.querySelector('h3') || li.querySelector('p');
+      entries.push({ li: li, sec: id, text: norm(h ? h.textContent : ''), head: h, used: false });
+    });
+  });
+  var LI = PAPERS.map(function (p) {
+    var title = norm(p[2]), chapter = p[0] === 'Chapter 2018';
+    var key = chapter ? 'Corruption in Russia' : title;
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (e.used) continue;
+      if (chapter ? (e.sec === 'other' && e.text === key) : (e.sec !== 'other' || p[5] === 'o') && e.text === key) { e.used = true; return e; }
+    }
+    return null;
+  });
+  var extras = entries.filter(function (e) { return !e.used; });   // e.g. the corruption dataset
+  extras.forEach(function (e) { e.tags = /corruption/i.test(e.text) ? ['corr'] : []; });
+
+  function setTag(t) { state.tag = state.tag === t ? null : t; state.sel = null; state.hover = null; render(); }
+  function tagLine(tags) {
+    var p = document.createElement('p'); p.className = 'th-tags';
+    tags.forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'th-tag'; b.textContent = TAG_SHORT[t];
+      b.setAttribute('aria-label', 'Show all papers on ' + tagName[t]);
+      b.addEventListener('click', function () { if (state.tag !== t) setTag(t); $('topics').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+      p.appendChild(b);
+    });
+    return p;
+  }
+  PAPERS.forEach(function (p, i) {
+    var e = LI[i]; if (!e || !e.head) return;
+    var par = e.head.parentNode; par.insertBefore(tagLine(p[6]), par.querySelector('details'));
+  });
+  extras.forEach(function (e) { if (e.tags.length && e.head) e.head.parentNode.appendChild(tagLine(e.tags)); });
+
+  // chips
+  var chipEls = {};
+  function chip(key, name, n) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'th-chip';
+    b.appendChild(document.createTextNode(name)); var s = document.createElement('span'); s.textContent = n; b.appendChild(s);
+    b.addEventListener('click', function () { if (key) setTag(key); else { state.tag = null; state.sel = null; render(); } });
+    $('th-chips').appendChild(b); chipEls[key || ''] = b;
+  }
+  chip(null, 'All', PAPERS.length);
+  TAGS.forEach(function (t) { chip(t[0], t[1], PAPERS.filter(function (p) { return p[6].indexOf(t[0]) >= 0; }).length); });
+
+  // stage: topic nodes, paper items, links
+  var NS = 'http://www.w3.org/2000/svg';
+  var themeEls = {}, itemEls = [], lineEls = [];
+  PAPERS.forEach(function (p, i) { p[6].forEach(function (t) {
+    var l = document.createElementNS(NS, 'line'); svg.appendChild(l); lineEls.push({ el: l, i: i, t: t });
+  }); });
+  TAGS.forEach(function (t) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'th-theme';
+    b.addEventListener('click', function () { setTag(t[0]); });
+    stage.appendChild(b); themeEls[t[0]] = b;
+  });
+  PAPERS.forEach(function (p, i) {
+    var pub = isPub(p), wip = p[5] === 'w';
+    var d = document.createElement('div'); d.className = 'th-item';
+    d.innerHTML = '<div class="th-row" aria-hidden="true"><span class="th-dot' + (pub ? ' th-pub' : '') + '"></span><span></span></div>' +
+      '<div class="th-node"><button type="button"><span aria-hidden="true" class="th-dot' + (pub ? ' th-pub' : '') + '"></span><span class="th-code"></span><span class="th-short"></span></button></div>';
+    d.querySelector('.th-row span:last-child').textContent = p[2];
+    d.querySelector('.th-code').textContent = wip ? p[1] : p[0];
+    d.querySelector('.th-short').textContent = wip ? p[0] : p[1];
+    var b = d.querySelector('button'); b.setAttribute('aria-label', p[2] + ', ' + p[3] + p[4]);
+    b.addEventListener('click', function () { state.sel = state.sel === i ? null : i; render(); });
+    b.addEventListener('mouseenter', function () { state.hover = i; render(); });
+    b.addEventListener('mouseleave', function () { state.hover = null; render(); });
+    stage.appendChild(d); itemEls.push(d);
+  });
+
+  function showInList(i) {
+    state.tag = null; state.sel = null; state.hover = null;
+    clearTimeout(timer); state.view = 'list'; state.phase = 'rows'; render();
+    var e = LI[i]; if (e) e.li.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  }
+  function setView(v) {
+    if (v === state.view) return;
+    clearTimeout(timer); state.view = v; state.sel = null; state.hover = null;
+    if (v === 'map') {
+      state.phase = 'rows'; render();
+      if (reduce) { state.phase = 'map'; render(); }
+      else { void stage.offsetHeight; requestAnimationFrame(function () { requestAnimationFrame(function () { state.phase = 'map'; render(); }); }); }
+    } else {
+      state.phase = 'rows'; state.closing = !reduce; render();
+      if (!reduce) timer = setTimeout(function () { state.closing = false; render(); }, 900);
+    }
+  }
+  $('th-list').addEventListener('click', function () { setView('list'); });
+  $('th-map').addEventListener('click', function () { setView('map'); });
+
+  function render() {
+    var tag = state.tag, narrow = mq.matches;
+    var L = narrow ? LAYOUTS.narrow : LAYOUTS.wide, P = narrow ? POS.narrow : POS.wide;
+    var match = PAPERS.map(function (p) { return !tag || p[6].indexOf(tag) >= 0; });
+    var nMatch = match.filter(Boolean).length;
+    var nPub = PAPERS.filter(function (p, i) { return match[i] && isPub(p); }).length;
+    var stageOn = state.view === 'map' || state.closing, mapPhase = state.phase === 'map';
+
+    Object.keys(chipEls).forEach(function (k) { chipEls[k].setAttribute('aria-pressed', String((tag || '') === k)); });
+    $('th-list').setAttribute('aria-pressed', String(state.view === 'list'));
+    $('th-map').setAttribute('aria-pressed', String(state.view === 'map'));
+    $('th-summary').innerHTML = '<strong style="font-weight:600;color:#1A2128">' + (tag ? tagName[tag] : 'All topics') + ':</strong> ' +
+      nMatch + (nMatch === 1 ? ' paper' : ' papers') + ' · ' + nPub + ' published · ' + (nMatch - nPub) + ' in progress';
+
+    // the full lists below
+    PAPERS.forEach(function (p, i) { if (LI[i]) LI[i].li.style.display = match[i] ? '' : 'none'; });
+    extras.forEach(function (e) { e.li.style.display = (!tag || e.tags.indexOf(tag) >= 0) ? '' : 'none'; });
+    SECTIONS.forEach(function (id) {
+      var sec = $(id); if (!sec) return;
+      sec.querySelectorAll('ul,ol').forEach(function (list) {
+        var any = Array.prototype.some.call(list.children, function (li) { return li.style.display !== 'none'; });
+        list.style.display = any ? '' : 'none';
+        var prev = list.previousElementSibling;
+        if (prev && prev.tagName === 'H3') prev.style.display = any ? '' : 'none';
+      });
+      var anyLi = Array.prototype.some.call(sec.querySelectorAll('li'), function (li) { return li.style.display !== 'none'; });
+      sec.style.display = (stageOn || !anyLi) ? 'none' : '';
+    });
+
+    // the map
+    stage.hidden = !stageOn; panel.hidden = state.view !== 'map';
+    if (!stageOn) return;
+    var focus = state.hover != null ? state.hover : state.sel;
+    var focusTags = focus != null ? PAPERS[focus][6] : [];
+    var ROW = L.H / PAPERS.length, rank = 0;
+    stage.style.height = L.H + 'px';
+    svg.style.opacity = mapPhase ? 1 : 0;
+    PAPERS.forEach(function (p, i) {
+      var d = itemEls[i], m = match[i], r = m ? rank++ : 0, s = d.style;
+      if (mapPhase) {
+        s.left = 'calc(' + (P[i][0] / L.W * 100).toFixed(2) + '% - ' + (L.bw / 2) + 'px)'; s.top = Math.round(P[i][1]) + 'px';
+        s.width = L.bw + 'px'; s.height = L.bh + 'px'; s.opacity = m ? 1 : 0.2;
+      } else {
+        s.left = '0%'; s.top = (r * ROW) + 'px'; s.width = '100%'; s.height = ROW + 'px'; s.opacity = m ? 1 : 0;
+      }
+      s.zIndex = focus === i ? 5 : 2; s.pointerEvents = mapPhase && m ? 'auto' : 'none';
+      d.classList.toggle('lit', focus === i);
+      d.querySelector('.th-row').style.opacity = mapPhase ? 0 : 1;
+      var node = d.querySelector('.th-node'); node.style.opacity = mapPhase ? 1 : 0;
+      node.querySelector('button').tabIndex = mapPhase && m ? 0 : -1;
+    });
+    TAGS.forEach(function (t) {
+      var k = t[0], b = themeEls[k], on = tag === k || focusTags.indexOf(k) >= 0;
+      b.textContent = narrow ? TAG_SHORT[k] : t[1];
+      b.style.left = (L.nodes[k][0] / L.W * 100).toFixed(2) + '%'; b.style.top = L.nodes[k][1] + 'px';
+      b.style.opacity = mapPhase ? ((tag && !on) ? 0.45 : 1) : 0; b.style.pointerEvents = mapPhase ? 'auto' : 'none';
+      b.tabIndex = mapPhase ? 0 : -1; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(tag === k));
+    });
+    lineEls.forEach(function (o) {
+      var n = L.nodes[o.t], strong = (tag && o.t === tag) || focus === o.i;
+      var dim = (tag && !match[o.i]) || (focus != null && focus !== o.i && !tag);
+      o.el.setAttribute('x1', (P[o.i][0] / L.W * 100).toFixed(2) + '%'); o.el.setAttribute('y1', Math.round(P[o.i][1] + 7));
+      o.el.setAttribute('x2', (n[0] / L.W * 100).toFixed(2) + '%'); o.el.setAttribute('y2', n[1]);
+      o.el.setAttribute('stroke', strong ? '#2C5F8A' : '#9AA5AF'); o.el.setAttribute('stroke-width', strong ? 1.6 : 1);
+      o.el.style.opacity = dim ? 0.18 : strong ? 0.9 : 0.6;
+    });
+
+    // details under the map
+    var list = [], title = 'How to read the map';
+    if (state.sel != null) { list = [state.sel]; title = 'Selected paper'; }
+    else if (tag) { list = PAPERS.map(function (p, i) { return i; }).filter(function (i) { return match[i]; }); title = tagName[tag]; }
+    var sig = title + '|' + list.join(',');
+    if (panel.dataset.sig !== sig) {
+      panel.dataset.sig = sig;
+      $('th-panel-title').textContent = title; $('th-panel-help').hidden = list.length > 0;
+      var ul = $('th-panel-list'); ul.innerHTML = '';
+      list.forEach(function (i) {
+        var p = PAPERS[i], li = document.createElement('li'); li.className = 'th-panel-item';
+        li.innerHTML = '<span aria-hidden="true" class="th-dot' + (isPub(p) ? ' th-pub' : '') + '" style="align-self:center"></span><span><button type="button"></button><small></small></span>';
+        var b = li.querySelector('button'); b.textContent = p[2]; b.title = 'Show in the list';
+        b.addEventListener('click', function () { showInList(i); });
+        li.querySelector('small').textContent = p[3] + p[4] + ' · ' + p[6].map(function (t) { return tagName[t]; }).join(' · ');
+        ul.appendChild(li);
+      });
+    }
+  }
+  if (mq.addEventListener) mq.addEventListener('change', render); else mq.addListener(render);
   render();
 })();
 </script>
